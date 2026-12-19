@@ -3,6 +3,28 @@
 
 This section explains how to expand the home server setup by using two Ubuntu servers. One server handles media applications and management, while the second server provides dedicated storage.
 
+
+# Introduction
+
+This tutorial is a continuation and extension of my **[Home Labbing 101](https://github.com/CrystalSkull01)** project.
+
+Building upon the foundational concepts and infrastructure introduced in Home Labbing 101, this project takes the home lab to the next level by developing a **Two-Server Automated Media Management System**.
+
+The goal is to create a self-hosted entertainment environment that brings together media streaming, automated media management, and content requests in one integrated setup.
+
+Throughout this tutorial, I will walk through the configuration and integration of services such as:
+
+- **Jellyfin** – Self-hosted media streaming server.
+- **Seerr** – Media discovery and request management.
+- **Automated Media Management** – Streamlining media acquisition and library organization.
+- **Custom CSS** – Personalizing the Jellyfin interface with a Netflix-inspired design.
+- **Two-Server Architecture** – Organizing and managing services across two Ubuntu-based servers.
+
+This project documents the practical implementation, configurations, challenges, and solutions encountered while expanding my home lab into a more complete self-hosted media infrastructure.
+
+> **Note:** If you haven't completed Home Labbing 101 yet, I recommend starting there before following this tutorial.
+
+
 ## 1. Understanding the Two-Server Architecture
 
 Instead of storing everything on one machine, we separate application processing and storage.
