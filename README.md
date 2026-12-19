@@ -840,26 +840,80 @@ The completed system separates storage, applications and remote access.
 This architecture provides a central media management system while keeping the storage on a separate machine.
 
 
-## Media Management System — Screenshots
 
-The following screenshots document the Jellyfin media interface after the custom CSS is added and the physical server setup used by the Two-Server Media Management System.
+## Jellyfin Custom CSS Theme Installation
+
+This section explains how to install and apply the custom Netflix-inspired CSS theme to the Jellyfin media server. The theme transforms the default Jellyfin interface into a modern streaming platform with a dark background, red accents, improved media cards, and customized navigation.
+
+### Step 1 – Locate the Custom CSS File
+
+The custom CSS file is included in this repository under:
+
+```text
+config/jellyfin/custom.css
+```
+
+Open the file and copy its entire contents.
+
+### Step 2 – Access the Jellyfin Dashboard
+
+1. Open your Jellyfin server in a web browser.
+2. Log in using an administrator account.
+3. Navigate to the **Dashboard**.
+4. Select **General** from the server settings.
+
+### Step 3 – Add the Custom CSS
+
+1. Locate the **Custom CSS code** section.
+2. Paste the copied CSS code into the text area.
+3. Make sure the complete CSS content has been added.
+
+### Step 4 – Save the Configuration
+
+Click the **Save** button at the bottom of the General settings page.
+
+Jellyfin will save the custom styling configuration.
+
+### Step 5 – Refresh the Browser
+
+After saving the CSS:
+
+- Windows/Linux: `Ctrl + F5`
+- macOS: `Cmd + Shift + R`
+
+This forces the browser to reload the interface with the updated styling.
+
+### Step 6 – Verify the Custom Theme
+
+Once the browser refreshes, the custom theme should be visible throughout the Jellyfin interface.
+
+The following screenshots demonstrate the appearance of the Jellyfin interface after applying the CSS theme.
 
 ### Jellyfin Home Dashboard
 
-The Jellyfin home screen displays the media categories and the Continue Watching section.
+The Jellyfin home screen displays the media categories and the Continue Watching section with the customized styling.
 
 ![Jellyfin home dashboard](docs/images/jellyfin-home-dashboard.webp)
 
 ### Media Details Page
 
-Example of a media details page showing the title information, playback options, media format, and description.
+The media details page displays the title information, playback options, media format, and description with the customized layout.
 
 ![Media details page](docs/images/harry-potter-media-details.webp)
 
 ### Movies Library
 
-The Movies library view displays the available movie collection and its poster artwork.
+The Movies library displays the available movie collection and its poster artwork using the customized media card styling.
 
 ![Movies library](docs/images/movies-library.webp)
+
+### Important Notes
+
+- This CSS theme is designed for Jellyfin 10.10.x and tested against version 10.10.7.
+- The theme changes the appearance of Jellyfin without modifying the underlying media files or database.
+- Keep a backup of your existing custom CSS before replacing it.
+- Inter font is imported from Google Fonts and requires internet access to load.
+- Some styling may require adjustments following future Jellyfin updates.
+
 
 
