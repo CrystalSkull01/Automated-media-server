@@ -1,0 +1,1209 @@
+/* =====================================================================
+   NETFLIX-STYLE SKIN FOR JELLYFIN 10.10.x  (built against 10.10.7)  v2
+   ---------------------------------------------------------------------
+   Install:  Dashboard -> General -> Custom CSS code -> paste -> Save
+             then hard-refresh the browser (Ctrl+F5 / Cmd+Shift+R).
+   Works on top of the default "Dark" theme.
+   ===================================================================== */
+
+/* @import must stay at the very top */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+    --nf-red: #e50914;
+    --nf-red-hover: #f6121d;
+    --nf-red-soft: rgba(229, 9, 20, 0.16);
+    --nf-bg: #141414;
+    --nf-bg-rgb: 20, 20, 20;
+    --nf-surface: #1b1b1b;
+    --nf-elevated: #262626;
+    --nf-input: #2e2e2e;
+    --nf-line: rgba(255, 255, 255, 0.08);
+    --nf-text: #e8e8e8;
+    --nf-muted: #a3a3a3;
+    --nf-grey-btn: rgba(109, 109, 110, 0.7);
+    --nf-radius: 6px;
+    --nf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --nf-font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    /* detail page hero sizes (desktop) */
+    --nf-hero-h: 56vh;
+    --nf-ribbon-h: 11em;
+}
+
+/* ---------------------------------------------------------------------
+   1. BASE
+   --------------------------------------------------------------------- */
+html,
+body,
+button,
+input,
+select,
+textarea,
+.emby-button,
+.emby-input,
+.emby-select,
+.emby-textarea {
+    font-family: var(--nf-font);
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+.backgroundContainer,
+.dialog,
+.nowPlayingPlaylist,
+.nowPlayingContextMenu,
+#dialogToc,
+#comicsPlayer,
+#bookPlayer,
+#pdfPlayer {
+    background-color: var(--nf-bg);
+}
+
+.skinHeader,
+html {
+    color: var(--nf-text);
+}
+
+.backgroundContainer.withBackdrop {
+    background-color: rgba(var(--nf-bg-rgb), 0.9);
+}
+
+::selection {
+    background: var(--nf-red);
+    color: #fff;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #444 transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece {
+    background: transparent;
+    box-shadow: none;
+}
+
+::-webkit-scrollbar-thumb:horizontal,
+::-webkit-scrollbar-thumb:vertical {
+    background: #444;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}
+
+.cardText-secondary,
+.fieldDescription,
+.listItem .secondary,
+.secondaryText,
+.nowPlayingBarSecondaryText {
+    color: var(--nf-muted);
+}
+
+/* keyboard focus ring that only shows for keyboard users */
+:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   2. HEADER  (frosted glass)
+   --------------------------------------------------------------------- */
+.skinHeader-withBackground:not(.osdHeader):not(.semiTransparent) {
+    background: rgba(var(--nf-bg-rgb), 0.72);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid var(--nf-line);
+}
+
+/* detail pages: header melts into the artwork */
+.skinHeader.semiTransparent {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%) !important;
+    border-bottom: none;
+}
+
+.pageTitle {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* tabs are emby-buttons in Jellyfin, so force them square
+   and draw the active indicator as a straight bar */
+.emby-tab-button {
+    color: #b3b3b3;
+    font-weight: 500;
+    border-radius: 0 !important;
+    transition: color 0.2s;
+}
+
+.emby-tab-button:hover,
+.emby-tab-button.show-focus:focus {
+    color: #fff;
+}
+
+.emby-tab-button-active {
+    color: #fff;
+    font-weight: 700;
+}
+
+.headerTabs .emby-tab-button::after {
+    content: "";
+    position: absolute;
+    left: 1.5em;
+    right: 1.5em;
+    bottom: 0;
+    height: 3px;
+    border-radius: 0;
+    background: var(--nf-red);
+    transform: scaleX(0);
+    transition: transform 0.25s var(--nf-ease);
+}
+
+.headerTabs .emby-tab-button-active::after {
+    transform: scaleX(1);
+}
+
+.paper-icon-button-light {
+    transition: background-color 0.2s, color 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .paper-icon-button-light:hover:not(:disabled) {
+        color: #fff;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+.paper-icon-button-light:active:not(:disabled) {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.paper-icon-button-light.show-focus:focus {
+    color: var(--nf-red);
+}
+
+/* ---------------------------------------------------------------------
+   3. SIDE DRAWER
+   --------------------------------------------------------------------- */
+.mainDrawer,
+.drawer-open {
+    background-color: #101010;
+    border-right: 1px solid var(--nf-line);
+}
+
+.navMenuOption {
+    border-radius: 0;
+    transition: background 0.15s;
+}
+
+.navMenuOption:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.navMenuOption-selected {
+    background: var(--nf-red-soft) !important;
+    box-shadow: inset 3px 0 0 var(--nf-red);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   4. SECTION TITLES + ROW ARROWS
+   --------------------------------------------------------------------- */
+.sectionTitle,
+.sectionTitle-cards {
+    color: var(--nf-text);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+}
+
+.homeSectionsContainer .sectionTitle-cards {
+    font-size: 1.35em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* clickable row titles stay white; a red chevron slides in on row hover */
+.sectionTitleTextButton,
+.sectionTitleTextButton:hover {
+    color: inherit !important;
+}
+
+.sectionTitleTextButton .material-icons {
+    color: var(--nf-red);
+    transition: transform 0.25s var(--nf-ease), opacity 0.25s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sectionTitleTextButton .material-icons {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    .verticalSection:hover .sectionTitleTextButton .material-icons,
+    .sectionTitleTextButton:focus-visible .material-icons {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.emby-scrollbuttons-button {
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    margin-left: 0.3em;
+    transition: background 0.2s;
+}
+
+.emby-scrollbuttons-button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.emby-scrollbuttons-button:disabled {
+    opacity: 0.25;
+}
+
+/* ---------------------------------------------------------------------
+   5. CARDS
+   --------------------------------------------------------------------- */
+.cardScalable,
+.cardPadder,
+.cardImageContainer,
+.cardContent,
+.cardOverlayContainer,
+.blurhash-canvas {
+    border-radius: var(--nf-radius);
+}
+
+/* hairline edge so artwork doesn't bleed into the black */
+.cardBox:not(.visualCardBox) .cardScalable::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+}
+
+.visualCardBox {
+    background-color: var(--nf-surface);
+    border-radius: var(--nf-radius);
+}
+
+.cardText {
+    color: var(--nf-text);
+}
+
+.cardOverlayContainer {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0) 100%);
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #000;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* room above/below each row so zoomed cards are never clipped
+   (rows cut off anything that sticks out vertically) */
+.layout-desktop .emby-scroller {
+    padding-top: 1.3em;
+    padding-bottom: 1.3em;
+    margin-top: -0.5em;
+    margin-bottom: -0.5em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* Jellyfin gives every card "contain: content", which clips anything
+       drawn outside the card - including the hover zoom (square corners,
+       trimmed edges). Keep layout/style containment, drop paint clipping. */
+    .layout-desktop .card {
+        contain: layout style;
+    }
+
+    .layout-desktop .card > .cardBox {
+        transition: transform 0.3s var(--nf-ease);
+    }
+
+    .layout-desktop .card .cardScalable {
+        transition: box-shadow 0.3s ease;
+    }
+
+    .layout-desktop .card:hover {
+        position: relative;
+        z-index: 5;
+    }
+
+    .layout-desktop .card:hover > .cardBox {
+        transform: scale(1.07);
+    }
+
+    .layout-desktop .card:hover .cardScalable {
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .layout-desktop .scrollSlider > .card:first-child > .cardBox {
+        transform-origin: left center;
+    }
+
+    .layout-desktop .scrollSlider > .card:last-child > .cardBox {
+        transform-origin: right center;
+    }
+
+    .layout-desktop .detailImageContainer .card:hover > .cardBox {
+        transform: none;
+    }
+}
+
+.card:focus .cardBox.visualCardBox,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+    border-color: #fff !important;
+}
+
+.itemProgressBar {
+    background: rgba(255, 255, 255, 0.25);
+    height: 4px;
+}
+
+.itemProgressBarForeground {
+    background-color: var(--nf-red);
+}
+
+.countIndicator,
+.fullSyncIndicator,
+.mediaSourceIndicator,
+.playedIndicator {
+    background: var(--nf-red);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------------------------------------------------------------
+   5b. ROWS: Netflix side arrows, titles under cards, progress bars
+   --------------------------------------------------------------------- */
+
+/* big side arrows that sit in the row's left/right margin (desktop) */
+@media (hover: hover) and (pointer: fine) {
+    .layout-desktop .emby-scroller-container > .emby-scrollbuttons {
+        position: absolute;
+        inset: 0;
+        min-width: 0;
+        min-height: 0;
+        padding: 0 !important;
+        display: flex;
+        align-items: stretch;
+        pointer-events: none;
+        z-index: 6;
+    }
+
+    .layout-desktop .emby-scroller-container > .emby-scrollbuttons > .emby-scrollbuttons-button {
+        pointer-events: auto;
+        width: max(2.6em, 3.3vw);
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        background: linear-gradient(90deg, rgba(var(--nf-bg-rgb), 0.9) 0%, rgba(var(--nf-bg-rgb), 0.4) 70%, rgba(var(--nf-bg-rgb), 0) 100%);
+        opacity: 0;
+        transition: opacity 0.25s;
+    }
+
+    .layout-desktop .emby-scroller-container > .emby-scrollbuttons > .emby-scrollbuttons-button[data-direction="right"] {
+        margin-left: auto;
+        background: linear-gradient(270deg, rgba(var(--nf-bg-rgb), 0.9) 0%, rgba(var(--nf-bg-rgb), 0.4) 70%, rgba(var(--nf-bg-rgb), 0) 100%);
+    }
+
+    .layout-desktop .emby-scroller-container:hover > .emby-scrollbuttons > .emby-scrollbuttons-button:not(:disabled) {
+        opacity: 1;
+    }
+
+    .layout-desktop .emby-scroller-container > .emby-scrollbuttons > .emby-scrollbuttons-button:disabled {
+        opacity: 0 !important;
+        pointer-events: none;
+    }
+
+    .layout-desktop .emby-scrollbuttons-button > .material-icons {
+        font-size: 2.6em;
+        transition: transform 0.2s var(--nf-ease);
+    }
+
+    .layout-desktop .emby-scrollbuttons-button:hover > .material-icons {
+        transform: scale(1.25);
+    }
+}
+
+/* titles under cards: left aligned, clean */
+.layout-desktop .emby-scroller .cardText.cardTextCentered,
+.layout-desktop .emby-scroller .cardText.cardTextCentered > .textActionButton {
+    text-align: left !important;
+    padding-left: 0.15em;
+    padding-right: 0.15em;
+}
+
+.emby-scroller .cardText-first {
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.emby-scroller .cardText-secondary {
+    font-size: 0.82em;
+}
+
+/* Continue Watching: thin red bar flush with the bottom of the artwork */
+.innerCardFooter {
+    border-radius: 0 0 var(--nf-radius) var(--nf-radius);
+}
+
+.innerCardFooterClear,
+.fullInnerCardFooter.innerCardFooterClear {
+    background: transparent;
+}
+
+.innerCardFooter .itemProgressBar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* My Media library tiles: name written on the artwork */
+.card[data-type="CollectionFolder"] > .cardBox,
+.card[data-type="UserView"] > .cardBox {
+    position: relative;
+}
+
+.card[data-type="CollectionFolder"] .cardFooter,
+.card[data-type="UserView"] .cardFooter {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2.4em 0.9em 0.75em;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+    border-radius: 0 0 var(--nf-radius) var(--nf-radius);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.card[data-type="CollectionFolder"] .cardText,
+.card[data-type="UserView"] .cardText {
+    text-align: left !important;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.15em;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    padding: 0;
+}
+
+/* ---------------------------------------------------------------------
+   5c. HOME PAGE
+   ---------------------------------------------------------------------
+   With "Backdrops" turned on (Settings -> Display), the home page gets a
+   Netflix-style billboard: rotating full-width artwork at the top with
+   the rows sliding over it. The space is reserved from the first frame
+   (Jellyfin marks the page before any image loads), so nothing jumps.
+   With backdrops off, you get a clean dark page with a soft red glow.
+   --------------------------------------------------------------------- */
+
+/* backdrops OFF: subtle ambient glow */
+html:has(.homePage:not(.hide):not(.backdropPage)) .backgroundContainer {
+    background:
+        radial-gradient(120% 55% at 50% -15%, rgba(229, 9, 20, 0.16) 0%, rgba(229, 9, 20, 0) 60%),
+        var(--nf-bg);
+}
+
+/* backdrops ON: billboard space above the first row */
+.homePage.backdropPage #homeTab .homeSectionsContainer {
+    padding-top: 26vh;
+}
+
+@media (min-width: 62.5em) {
+    .layout-desktop .homePage.backdropPage #homeTab .homeSectionsContainer {
+        padding-top: 44vh;
+    }
+}
+
+.layout-tv .homePage.backdropPage #homeTab .homeSectionsContainer {
+    padding-top: 0;
+}
+
+/* billboard artwork: clear at the top, fading to black behind the rows */
+html:has(.homePage.backdropPage:not(.hide)) .backgroundContainer.withBackdrop {
+    background:
+        linear-gradient(90deg,
+            rgba(var(--nf-bg-rgb), 0.7) 0%,
+            rgba(var(--nf-bg-rgb), 0.15) 40%,
+            rgba(var(--nf-bg-rgb), 0) 65%),
+        linear-gradient(180deg,
+            rgba(var(--nf-bg-rgb), 0.35) 0,
+            rgba(var(--nf-bg-rgb), 0) 14vh,
+            rgba(var(--nf-bg-rgb), 0.3) 34vh,
+            rgba(var(--nf-bg-rgb), 0.9) 56vh,
+            var(--nf-bg) 74vh);
+}
+
+/* header is see-through over the billboard */
+html:has(.homePage.backdropPage:not(.hide)) .skinHeader-withBackground:not(.osdHeader):not(.semiTransparent) {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: none;
+}
+
+/* newer Chrome/Edge: artwork dims and the header turns solid as you scroll */
+@keyframes nf-dim {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+}
+
+@keyframes nf-header-solid {
+    from {
+        background-color: rgba(var(--nf-bg-rgb), 0);
+    }
+
+    to {
+        background-color: rgba(var(--nf-bg-rgb), 0.94);
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    html:has(.homePage.backdropPage:not(.hide)) .backgroundContainer.withBackdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--nf-bg);
+        animation: nf-dim linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 45vh;
+    }
+
+    html:has(.homePage.backdropPage:not(.hide)) .skinHeader-withBackground:not(.osdHeader):not(.semiTransparent) {
+        animation: nf-header-solid linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 30vh;
+    }
+}
+
+/* first row overlaps the bottom of the billboard a little */
+.homePage.backdropPage #homeTab .homeSectionsContainer > .verticalSection:first-child {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------------------------------------------------------------------
+   6. BUTTONS
+   --------------------------------------------------------------------- */
+.emby-button {
+    border-radius: var(--nf-radius);
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.emby-button:active {
+    transform: scale(0.98);
+}
+
+.button-submit {
+    background: var(--nf-red);
+    color: #fff;
+    font-weight: 700;
+}
+
+.button-submit:hover,
+.button-submit:focus {
+    background: var(--nf-red-hover);
+    color: #fff;
+}
+
+.fab,
+.raised {
+    background: var(--nf-elevated);
+    color: #fff;
+}
+
+.fab:hover,
+.raised:hover,
+.fab:focus,
+.raised:focus {
+    background: #333;
+}
+
+.emby-button.show-focus:focus {
+    background: #fff;
+    color: #000;
+}
+
+.button-flat:hover,
+.button-link,
+.button-accent-flat {
+    color: var(--nf-red) !important;
+}
+
+/* links inside text (series name, genres, studios) stay white */
+.itemDetailPage .button-link,
+.itemDetailPage .detailSectionContent a {
+    color: inherit !important;
+}
+
+.buttonActive {
+    color: var(--nf-red) !important;
+}
+
+.emby-button.detailFloatingButton {
+    background-color: var(--nf-red);
+    color: #fff;
+}
+
+/* ---------------------------------------------------------------------
+   7. FORMS, DIALOGS, LISTS
+   --------------------------------------------------------------------- */
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    background: var(--nf-input);
+    border-color: var(--nf-input);
+    border-radius: var(--nf-radius);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus {
+    border-color: rgba(255, 255, 255, 0.7) !important;
+    background: #353535;
+}
+
+.emby-select-withcolor > option {
+    background: var(--nf-elevated);
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused {
+    color: #fff;
+}
+
+.emby-select-tv-withcolor:focus {
+    background-color: var(--nf-red) !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: var(--nf-red);
+    border-color: var(--nf-red);
+}
+
+.emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
+    border-color: var(--nf-red);
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
+    background: rgba(229, 9, 20, 0.5);
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
+    background: var(--nf-red);
+}
+
+.formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear),
+.collapseContent,
+.paperList,
+.actionSheet {
+    background-color: var(--nf-surface);
+}
+
+.dialog {
+    border-radius: 10px;
+    border: 1px solid var(--nf-line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.actionSheet .listItem {
+    border-radius: var(--nf-radius);
+}
+
+.listItem {
+    transition: background 0.15s;
+}
+
+.listItem:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.listItem:focus {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.toast {
+    background: var(--nf-elevated);
+    border-left: 4px solid var(--nf-red);
+    border-radius: var(--nf-radius);
+}
+
+/* ---------------------------------------------------------------------
+   8. DETAIL PAGE (movie / show / episode)
+   ---------------------------------------------------------------------
+   The layout below is decided the moment the page opens (by screen
+   width and poster shape), never by whether the backdrop image has
+   finished downloading. That is what stops the "jump" on click.
+   --------------------------------------------------------------------- */
+
+.detailRibbon {
+    background: transparent;
+}
+
+/* backdrop: fades from the left and from the bottom */
+html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+    background:
+        linear-gradient(90deg,
+            rgba(var(--nf-bg-rgb), 0.96) 0%,
+            rgba(var(--nf-bg-rgb), 0.78) 28%,
+            rgba(var(--nf-bg-rgb), 0.25) 58%,
+            rgba(var(--nf-bg-rgb), 0.1) 100%),
+        linear-gradient(0deg,
+            var(--nf-bg) 0%,
+            rgba(var(--nf-bg-rgb), 0) 50%);
+}
+
+/* big bold title */
+.itemDetailPage h1.itemName,
+.itemDetailPage h1.parentName {
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+.itemDetailPage h3.itemName.subtitle {
+    font-weight: 600;
+    color: #fff;
+}
+
+.itemDetailPage .itemMiscInfo {
+    color: var(--nf-text);
+    font-weight: 500;
+}
+
+/* age rating / resolution / audio badges, outlined like Netflix */
+.itemDetailPage .mediaInfoText {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 3px;
+    color: #ddd;
+    font-weight: 600;
+    font-size: 0.8em;
+    padding: 0.15em 0.45em;
+}
+
+.itemDetailPage .itemOverview,
+.itemDetailPage .overview {
+    font-size: 1.05em;
+    line-height: 1.6;
+    color: #d6d6d6;
+    max-width: 60em;
+}
+
+/* "Genres / Director / Studios" rows */
+.itemDetailPage .detailsGroupItem .label {
+    color: var(--nf-muted);
+}
+
+/* ---- main buttons: white Play, grey Restart, round icon buttons ---- */
+.itemDetailPage .mainDetailButtons {
+    flex-wrap: wrap;
+    gap: 0.6em;
+}
+
+.itemDetailPage .mainDetailButtons .detailButton {
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: rgba(30, 30, 30, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 0.5em !important;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.itemDetailPage .mainDetailButtons .detailButton:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.itemDetailPage .mainDetailButtons .detailButton-icon {
+    font-size: 1.45em !important;
+}
+
+.itemDetailPage .mainDetailButtons .btnPlay,
+.itemDetailPage .mainDetailButtons .btnReplay {
+    flex-direction: row;
+    gap: 0.3em;
+    border: none;
+    border-radius: var(--nf-radius);
+    padding: 0.5em 1.7em 0.5em 1.2em !important;
+}
+
+.itemDetailPage .mainDetailButtons .btnPlay {
+    background: #fff;
+    color: #000;
+}
+
+.itemDetailPage .mainDetailButtons .btnPlay:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.itemDetailPage .mainDetailButtons .btnReplay {
+    background: var(--nf-grey-btn);
+    color: #fff;
+}
+
+.itemDetailPage .mainDetailButtons .btnReplay:hover {
+    background: rgba(109, 109, 110, 0.45);
+}
+
+/* "Play" / "Resume" label - uses Jellyfin's own translated button title */
+.itemDetailPage .mainDetailButtons .btnPlay::after,
+.itemDetailPage .mainDetailButtons .btnReplay::after {
+    content: attr(title);
+    font-weight: 700;
+    font-size: 1.08em;
+    white-space: nowrap;
+}
+
+.itemDetailPage .mainDetailButtons .btnPlay .detailButton-icon,
+.itemDetailPage .mainDetailButtons .btnReplay .detailButton-icon {
+    font-size: 1.85em !important;
+}
+
+.ratingbutton-icon-withrating,
+.playstatebutton-icon-played {
+    color: var(--nf-red) !important;
+}
+
+.itemDetailPage .listItem {
+    border-radius: var(--nf-radius);
+}
+
+.detailTableBodyRow-shaded:nth-child(even) {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* ---- desktop hero layout (same width rule Jellyfin uses for banners) ---- */
+@media (min-width: 62.5em) {
+    /* "hero" = movies, shows, seasons, episodes...
+       albums, artists and people keep their poster/photo layout */
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) .itemBackdrop {
+        height: var(--nf-hero-h);
+        animation: none;
+    }
+
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) .detailPagePrimaryContainer {
+        margin-top: calc(var(--nf-ribbon-h) * -1);
+        height: auto;
+        min-height: var(--nf-ribbon-h);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding-left: 3.3%;
+        padding-right: 3.3%;
+    }
+
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) .infoWrapper {
+        flex: none;
+        width: 100%;
+        max-width: 60vw;
+    }
+
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) .detailImageContainer {
+        display: none;
+    }
+
+    .layout-desktop [dir] .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) .detailPageContent {
+        padding-left: 3.3%;
+        padding-right: 3.3%;
+    }
+
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) h1.itemName,
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) h1.parentName {
+        font-size: clamp(2.2rem, 3.6vw, 4rem);
+        line-height: 1.05;
+        margin: 0 0 0.25em;
+    }
+
+    .layout-desktop .itemDetailPage .mainDetailButtons {
+        margin: 0.9em 0 0;
+    }
+
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) .detailPageSecondaryContainer {
+        padding-top: 0.25em;
+    }
+
+    /* everything below the hero sits on solid black */
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) .detailPageSecondaryContainer {
+        background: linear-gradient(180deg,
+            rgba(var(--nf-bg-rgb), 0) 0,
+            rgba(var(--nf-bg-rgb), 0.85) 6em,
+            var(--nf-bg) 16em);
+    }
+}
+
+/* ---- title logo: shown instead of the text title (wide screens) ---- */
+@media (min-width: 68.75em) {
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))) .detailLogo {
+        left: 3.3%;
+        right: auto;
+        top: max(4.5em, calc(var(--nf-hero-h) - var(--nf-ribbon-h) - 19vh - 0.5em));
+        width: 30vw;
+        height: 19vh;
+        background-position: left bottom;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+        z-index: 2;
+    }
+
+    .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .squareCard, #itemBirthday:not(.hide))):has(.detailLogo:not(.hide)) .nameContainer h1 {
+        display: none;
+    }
+}
+
+/* ---- smooth entrance: text and buttons rise in as they appear ---- */
+@keyframes nf-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes nf-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.itemDetailPage .nameContainer > * {
+    animation: nf-rise 0.5s var(--nf-ease) both;
+}
+
+.itemDetailPage .itemMiscInfo > * {
+    animation: nf-rise 0.5s 0.06s var(--nf-ease) both;
+}
+
+.itemDetailPage .mainDetailButtons > .detailButton {
+    animation: nf-rise 0.5s 0.12s var(--nf-ease) both;
+}
+
+.itemDetailPage .detailVerticalSection:not(.hide),
+.itemDetailPage .detailSection {
+    animation: nf-fade 0.6s 0.15s ease both;
+}
+
+.itemDetailPage .detailLogo:not(.hide) {
+    animation: nf-fade 0.6s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .itemDetailPage *,
+    .itemDetailPage {
+        animation: none !important;
+    }
+
+    .layout-desktop .card > .cardBox {
+        transition: none !important;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   9. LOGIN PAGE
+   --------------------------------------------------------------------- */
+#loginPage {
+    background:
+        radial-gradient(ellipse at top, rgba(229, 9, 20, 0.14), transparent 60%),
+        linear-gradient(180deg, #000 0%, var(--nf-bg) 100%);
+}
+
+#loginPage .manualLoginForm {
+    max-width: 440px;
+    background: rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--nf-line);
+    padding: 3em 3.2em 2.5em;
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+#loginPage .sectionTitle {
+    font-size: 2em;
+    font-weight: 800;
+    color: #fff;
+}
+
+#loginPage .emby-input {
+    border: 1px solid #444;
+    padding: 1em;
+}
+
+#loginPage .button-submit {
+    margin-top: 1.5em;
+    padding: 0.9em;
+    font-size: 1em;
+}
+
+#loginPage .raised.cancel {
+    background: transparent;
+    color: var(--nf-muted);
+}
+
+#loginPage .raised.cancel:hover {
+    color: #fff;
+}
+
+#loginPage .visualLoginForm .cardScalable {
+    border-radius: var(--nf-radius);
+    outline: 3px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 0.2s;
+}
+
+#loginPage .visualLoginForm .card:hover .cardScalable {
+    outline-color: #fff;
+}
+
+/* ---------------------------------------------------------------------
+   10. VIDEO PLAYER
+   --------------------------------------------------------------------- */
+.mdl-slider {
+    color: var(--nf-red);
+}
+
+.mdl-slider-background-lower {
+    background-color: var(--nf-red);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--nf-red);
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: var(--nf-red);
+}
+
+.sliderMarker.watched {
+    background-color: var(--nf-red);
+}
+
+.sliderBubble {
+    background: var(--nf-elevated);
+    border-radius: var(--nf-radius);
+}
+
+.videoOsdBottom {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.skinHeader-withBackground.osdHeader {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    border-bottom: none;
+}
+
+.upNextDialog-countdownText {
+    color: var(--nf-red);
+}
+
+.nowPlayingBar,
+.appfooter {
+    background: rgba(var(--nf-bg-rgb), 0.92);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--nf-line);
+}
+
+/* ---------------------------------------------------------------------
+   11. MISC ACCENTS
+   --------------------------------------------------------------------- */
+.mdl-spinner__layer-1,
+.mdl-spinner__layer-2,
+.mdl-spinner__layer-3,
+.mdl-spinner__layer-4,
+.progressring-spiner {
+    border-color: var(--nf-red);
+}
+
+.itemSelectionPanel {
+    border-color: var(--nf-red);
+}
+
+.selectionCommandsPanel {
+    background: var(--nf-red);
+}
+
+.alphaPickerButton-tv:focus,
+.guide-channelHeaderCell:focus,
+.programCell:focus {
+    background-color: var(--nf-red) !important;
+}
+
+.guide-date-tab-button.emby-tab-button-active,
+.guide-date-tab-button:focus,
+.metadataSidebarIcon {
+    color: var(--nf-red);
+}
+
+.guide-date-tab-button.show-focus:focus {
+    background-color: var(--nf-red);
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--nf-red);
+}
+
+progress::-moz-progress-bar {
+    background-color: var(--nf-red);
+}
+
+.playbackProgress > div {
+    background-color: var(--nf-red);
+}
+
+/* =====================================================================
+   OPTIONAL TWEAKS - to turn one on, delete the comment markers
+   at the start and end of that block
+   ===================================================================== */
+
+/* A) Hide titles under the cards in home rows (pure artwork, very Netflix)
+.homeSectionsContainer .cardFooter {
+    display: none;
+}
+*/
+
+/* B) Smaller hover zoom
+@media (hover: hover) and (pointer: fine) {
+    .layout-desktop .card:hover > .cardBox { transform: scale(1.04); }
+}
+*/
+
+/* C) Always show the text title even when the show has a logo
+.itemDetailPage .nameContainer h1 { display: block !important; }
+*/
