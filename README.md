@@ -90,6 +90,19 @@ The main server runs the applications, while BOSA 2 stores the media and downloa
 
 ---
 
+## Screenshots
+
+### Seerr – Media Request Management
+
+**Discover Dashboard**
+
+![Seerr Discover Dashboard](docs/images/seerr-discover-dashboard.webp)
+
+**Requests Page**
+
+![Seerr Requests Page](docs/images/seerr-requests-page.webp)
+
+
 ## 2. Preparing the Storage Server (BOSA 2)
 
 First, create the directories required to organise the media library and downloads.
