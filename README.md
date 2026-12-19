@@ -1,6 +1,35 @@
 
 # Building a Two-Server Media Management System
 
+## Media Management System — Screenshots
+
+The following screenshots document the Jellyfin media interface and the physical server setup used by the Two-Server Media Management System.
+
+### Jellyfin Home Dashboard
+
+The Jellyfin home screen displays the media categories and the Continue Watching section.
+
+![Jellyfin home dashboard](docs/images/jellyfin-home-dashboard.webp)
+
+### Media Details Page
+
+Example of a media details page showing the title information, playback options, media format, and description.
+
+![Media details page](docs/images/harry-potter-media-details.webp)
+
+### Movies Library
+
+The Movies library view displays the available movie collection and its poster artwork.
+
+![Movies library](docs/images/movies-library.webp)
+
+### Physical Server Setup
+
+Photo of the physical equipment used in the home media-server setup, including the server laptop and SLT Fibre router.
+
+![Physical server setup](docs/images/two-server-physical-setup.webp)
+
+
 This section explains how to expand the home server setup by using two Ubuntu servers. One server handles media applications and management, while the second server provides dedicated storage.
 
 ## 1. Understanding the Two-Server Architecture
