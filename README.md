@@ -3,6 +3,11 @@
 
 This section explains how to expand the home server setup by using two Ubuntu servers. One server handles media applications and management, while the second server provides dedicated storage.
 
+### Physical Server Setup
+
+Photo of the physical equipment used in the home media-server setup, including the server laptop and SLT Fibre router.
+
+![Physical server setup](docs/images/two-server-physical-setup.webp)
 
 # Introduction
 
@@ -844,8 +849,4 @@ The Movies library view displays the available movie collection and its poster a
 
 ![Movies library](docs/images/movies-library.webp)
 
-### Physical Server Setup
 
-Photo of the physical equipment used in the home media-server setup, including the server laptop and SLT Fibre router.
-
-![Physical server setup](docs/images/two-server-physical-setup.webp)
